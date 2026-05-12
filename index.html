@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NSE — NewSkyExpress</title>
+  <meta name="description" content="NSE — NewSkyExpress: công cụ hiện trường cho đội kho vận và shipper. Quét mã đơn hàng, in nhãn BLE, đính kèm bằng chứng giao nhận." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #0a0f1c;
+      --ink-2: #1f2937;
+      --mute: #6b7280;
+      --line: #e5e7eb;
+      --bg: #ffffff;
+      --bg-soft: #f8fafc;
+      --brand: #d4232a;
+      --brand-2: #1ea656;
+      --brand-3: #1e40af;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: var(--bg); color: var(--ink); font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; -webkit-font-smoothing: antialiased; line-height: 1.5; }
+    a { color: var(--ink); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+    header { padding: 28px 0; border-bottom: 1px solid var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; }
+    .logo { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 18px; letter-spacing: -0.01em; }
+    .logo-mark { width: 36px; height: 36px; border-radius: 9px; background: #fff; border: 1px solid var(--line); display: grid; place-items: center; font-weight: 800; font-size: 15px; letter-spacing: -0.02em; }
+    .logo-mark span:nth-child(1) { color: var(--brand); }
+    .logo-mark span:nth-child(2) { color: var(--brand-2); }
+    nav ul { list-style: none; display: flex; gap: 28px; font-size: 14px; color: var(--mute); }
+    nav a { color: var(--mute); }
+    nav a:hover { color: var(--ink); text-decoration: none; }
+    .hero { padding: 96px 0 80px; text-align: center; }
+    .eyebrow { display: inline-block; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 12px; font-weight: 500; color: var(--mute); margin-bottom: 28px; }
+    h1 { font-size: clamp(36px, 5.5vw, 64px); font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; max-width: 880px; margin: 0 auto 22px; }
+    .lede { font-size: 18px; color: var(--mute); max-width: 640px; margin: 0 auto 36px; }
+    .cta { display: inline-flex; gap: 12px; align-items: center; padding: 14px 22px; background: var(--ink); color: #fff; border-radius: 12px; font-weight: 600; font-size: 15px; }
+    .cta:hover { background: var(--ink-2); text-decoration: none; }
+    .secondary { margin-left: 12px; color: var(--mute); font-size: 14px; }
+    .features { padding: 64px 0 96px; border-top: 1px solid var(--line); background: var(--bg-soft); }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 48px; }
+    .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 28px; }
+    .card h3 { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 8px; }
+    .card p { font-size: 14px; color: var(--mute); }
+    .ic { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; margin-bottom: 18px; color: #fff; font-weight: 700; }
+    .ic.r { background: var(--brand); }
+    .ic.g { background: var(--brand-2); }
+    .ic.b { background: var(--brand-3); }
+    .section-title { font-size: 32px; font-weight: 700; letter-spacing: -0.02em; text-align: center; }
+    .stack { padding: 96px 0; }
+    .stack-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; max-width: 920px; margin: 56px auto 0; }
+    .stack h2 { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 14px; }
+    .stack p { color: var(--mute); font-size: 15px; margin-bottom: 12px; }
+    .stack ul { color: var(--mute); font-size: 14px; padding-left: 18px; }
+    .stack li { margin-bottom: 6px; }
+    .footer { border-top: 1px solid var(--line); padding: 36px 0; color: var(--mute); font-size: 13px; }
+    .footer-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .footer a { color: var(--mute); }
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+      .stack-grid { grid-template-columns: 1fr; }
+      nav ul { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="logo">
+        <div class="logo-mark"><span>N</span><span>S</span></div>
+        <span>NewSkyExpress</span>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#features">Tính năng</a></li>
+          <li><a href="#stack">Stack</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="mailto:newlighttechcloud@gmail.com">Liên hệ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">iOS · Android · Web · Desktop · TestFlight Beta</div>
+      <h1>Quét. In. Giao. Một chạm.</h1>
+      <p class="lede">NSE — NewSkyExpress là công cụ hiện trường cho đội kho vận và shipper. Quét mã QR đơn hàng, in nhãn qua máy in Bluetooth (BLE), đính kèm ảnh xác nhận giao nhận, đồng bộ ERP nội bộ — nhẹ, nhanh, hoạt động cả khi mạng yếu.</p>
+      <a class="cta" href="https://testflight.apple.com/join/Yv38W2sR">Cài qua TestFlight →</a>
+      <span class="secondary">Yêu cầu iOS 15+ &middot; iPhone / iPad</span>
+    </div>
+  </section>
+
+  <section id="features" class="features">
+    <div class="wrap">
+      <h2 class="section-title">Tính năng cốt lõi</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="ic r">QR</div>
+          <h3>Quét mã siêu nhanh</h3>
+          <p>Camera của thiết bị, hỗ trợ Code 128, EAN, QR, Data Matrix. Hoạt động cả khi ánh sáng yếu.</p>
+        </div>
+        <div class="card">
+          <div class="ic g">BLE</div>
+          <h3>Máy in Bluetooth</h3>
+          <p>Kết nối máy in nhãn BLE (Xprinter, Zebra, Brother…) — in tem giao hàng trực tiếp từ điện thoại.</p>
+        </div>
+        <div class="card">
+          <div class="ic b">📷</div>
+          <h3>Bằng chứng giao nhận</h3>
+          <p>Chụp ảnh xác nhận, đính kèm vào đơn hàng, đồng bộ ngược về ERP — không sót POD nào.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stack" class="stack">
+    <div class="wrap">
+      <h2 class="section-title">Dành cho ai</h2>
+      <div class="stack-grid">
+        <div>
+          <h2>Đội vận hành nội bộ</h2>
+          <p>NSE được thiết kế cho nhân viên kho, shipper, đội bán hàng tại cửa hàng và đối tác logistics của doanh nghiệp đã triển khai. Đây <strong>không phải</strong> ứng dụng cho người tiêu dùng cuối — tài khoản được cấp bởi quản trị viên hệ thống.</p>
+        </div>
+        <div>
+          <h2>Quyền truy cập</h2>
+          <ul>
+            <li>Camera — quét mã đơn hàng, chụp ảnh xác nhận.</li>
+            <li>Thư viện ảnh — đính kèm ảnh POD vào đơn hàng.</li>
+            <li>Bluetooth — kết nối máy in nhãn BLE.</li>
+            <li>Mạng cục bộ — đồng bộ ERP trong LAN doanh nghiệp.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap footer-row">
+      <span>© 2026 NewSkyExpress · TNS Tech Cloud · Vietnam</span>
+      <span><a href="privacy.html">Privacy</a> · <a href="mailto:newlighttechcloud@gmail.com">newlighttechcloud@gmail.com</a></span>
+    </div>
+  </footer>
+</body>
+</html>
